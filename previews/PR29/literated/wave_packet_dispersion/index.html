@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Dispersion of a wave packet · Ripple.jl</title><meta name="title" content="Dispersion of a wave packet · Ripple.jl"/><meta property="og:title" content="Dispersion of a wave packet · Ripple.jl"/><meta property="twitter:title" content="Dispersion of a wave packet · Ripple.jl"/><meta name="description" content="Documentation for Ripple.jl."/><meta property="og:description" content="Documentation for Ripple.jl."/><meta property="twitter:description" content="Documentation for Ripple.jl."/><meta property="og:url" content="https://NumericalEarth.github.io/RippleDocumentation/dev/literated/wave_packet_dispersion/"/><meta property="twitter:url" content="https://NumericalEarth.github.io/RippleDocumentation/dev/literated/wave_packet_dispersion/"/><link rel="canonical" href="https://NumericalEarth.github.io/RippleDocumentation/dev/literated/wave_packet_dispersion/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/documentercitations/citations-hover.css" rel="stylesheet" type="text/css"/><link href="../../assets/documentercitations/citations.css" rel="stylesheet" type="text/css"/><link href="../../assets/citations.css" rel="stylesheet" type="text/css"/><script src="../../assets/documentercitations/citations-data.js"></script><script src="../../assets/documentercitations/citations-hover.js"></script><script src="../../assets/documentercitations/citations-backlinks.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Ripple.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../notation/">Notation</a></li><li><a class="tocitem" href="../../theory/">Theory</a></li><li><a class="tocitem" href="../../model/">Building models</a></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../../examples/">Overview</a></li><li class="is-active"><a class="tocitem" href>Dispersion of a wave packet</a><ul class="internal"><li><a class="tocitem" href="#Grids"><span>Grids</span></a></li><li><a class="tocitem" href="#Model"><span>Model</span></a></li><li><a class="tocitem" href="#Simulation"><span>Simulation</span></a></li><li><a class="tocitem" href="#Results"><span>Results</span></a></li></ul></li><li><a class="tocitem" href="../refraction_by_shear/">Refraction by a sheared current</a></li><li><a class="tocitem" href="../vortex_refraction/">Swell crossing an ocean eddy</a></li><li><a class="tocitem" href="../duration_limited_growth/">Growth of waves under a steady wind</a></li><li><a class="tocitem" href="../garden_sprinkler/">The garden sprinkler effect</a></li><li><a class="tocitem" href="../translating_hurricane/">Waves under a translating hurricane</a></li></ul></li><li><a class="tocitem" href="../../api_reference/">Library</a></li><li><a class="tocitem" href="../../references/">References</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Dispersion of a wave packet</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Dispersion of a wave packet</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/NumericalEarth/Ripple.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/NumericalEarth/Ripple.jl/blob/main/examples/wave_packet_dispersion.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Dispersion-of-a-wave-packet"><a class="docs-heading-anchor" href="#Dispersion-of-a-wave-packet">Dispersion of a wave packet</a><a id="Dispersion-of-a-wave-packet-1"></a><a class="docs-heading-anchor-permalink" href="#Dispersion-of-a-wave-packet" title="Permalink"></a></h1><p>Deep-water surface gravity waves are dispersive: their group speed, <span>$c_g = \tfrac{1}{2} \sqrt{g / \kappa}$</span>, is larger for longer waves. In this example, a compact packet of swell with a range of wavelengths crosses a one-dimensional basin and spreads out as it goes. An observer downstream sees the longest waves arrive first.</p><p>The example shows how to</p><ul><li>build a <code>SpectralWaveModel</code> on a horizontal grid and a spectral grid,</li><li>run it with an Oceananigans <code>Simulation</code> and save output with <code>JLD2Writer</code>,</li><li>and load and plot the output with <code>FieldTimeSeries</code>.</li></ul><pre><code class="language-julia hljs">using Oceananigans
+using Oceananigans.Units
+using Ripple
+using CairoMakie
+using Printf</code></pre><h2 id="Grids"><a class="docs-heading-anchor" href="#Grids">Grids</a><a id="Grids-1"></a><a class="docs-heading-anchor-permalink" href="#Grids" title="Permalink"></a></h2><p>Wave action lives on the product of a physical grid and a spectral grid. The physical grid spans 1000 km in <code>x</code>. It is <code>Bounded</code>, so that waves leave through its ends.</p><pre><code class="language-julia hljs">Lx = 1000kilometers
+grid = RectilinearGrid(size=256, x=(0, Lx), topology=(Bounded, Flat, Flat))</code></pre><pre><code class="nohighlight hljs">256×1×1 RectilinearGrid{Float64, Bounded, Flat, Flat} on CPU with 3×0×0 halo
+├── Bounded  x ∈ [0.0, 1.0e6] regularly spaced with Δx=3906.25
+├── Flat y                    
+└── Flat z                    </code></pre><p>The spectral grid has 24 wavenumbers, for wavelengths between 100 and 400 meters, and a single wedge of directions around <span>$φ = 0$</span>: all waves travel in the <span>$+x$</span> direction.</p><pre><code class="language-julia hljs">Nκ = 24
+κ = range(2π / 400, 2π / 100, length=Nκ)
+spectral_grid = PolarWaveVectorGrid(; κ, φ=[0], φ_faces=[-π/36, π/36])</code></pre><pre><code class="nohighlight hljs">24×1 PolarWaveVectorGrid{Float64, Bounded, Periodic} on CPU
+├── Bounded  κ ∈ [0.01468, 0.06386] regularly spaced with Δκ=0.002049
+└── Periodic φ ∈ [-0.08727, 0.08727) regularly spaced with Δφ=0.1745</code></pre><h2 id="Model"><a class="docs-heading-anchor" href="#Model">Model</a><a id="Model-1"></a><a class="docs-heading-anchor-permalink" href="#Model" title="Permalink"></a></h2><p>The model advects each spectral cell at its group velocity with Oceananigans&#39; fifth-order WENO scheme, which is the default.</p><pre><code class="language-julia hljs">model = SpectralWaveModel(grid, spectral_grid; timestepper=:RK3)</code></pre><pre><code class="nohighlight hljs">SpectralWaveModel{CPU, Float64}(time = 0 seconds, iteration = 0)
+├── grid: 256×1×1 RectilinearGrid{Float64, Bounded, Flat, Flat} on CPU with 3×0×0 halo
+├── spectral_grid: 24×1 PolarWaveVectorGrid{Float64, Bounded, Periodic} on CPU
+├── timestepper: SSPRungeKutta3TimeStepper
+├── depth: InfiniteDepth
+├── horizontal_advection: WENO(order=5)
+├── spectral_advection: WENO(order=5)
+├── sources: Nothing
+├── coupling: Nothing
+└── propagation_smoothing: Nothing</code></pre><p>The wave action is initially uniform in wavenumber, within a packet centered on <span>$x = 100$</span> km.</p><pre><code class="language-julia hljs">x₀ = 100kilometers
+width = 25kilometers
+packet(x, y, kx, ky) = exp(-(x - x₀)^2 / 2width^2)
+set!(model, N=packet)</code></pre><h2 id="Simulation"><a class="docs-heading-anchor" href="#Simulation">Simulation</a><a id="Simulation-1"></a><a class="docs-heading-anchor-permalink" href="#Simulation" title="Permalink"></a></h2><p>The longest waves cross a grid cell in about five minutes, so a two-minute time step is stable.</p><pre><code class="language-julia hljs">simulation = Simulation(model, Δt=2minutes, stop_time=36hours)
+
+progress(sim) = @info @sprintf(&quot;Time: %s, max(N): %.3f&quot;, prettytime(sim), maximum(interior(sim.model.action)))
+add_callback!(simulation, progress, IterationInterval(200))</code></pre><p>We save the zeroth moment of the spectrum <span>$m₀ = ∫ N \, d²k$</span>, which is the wave action per unit area, along with the root-mean-square wavenumber, and the wave action in every spectral cell. Each spectral cell of a <code>ProductField</code> is an Oceananigans <code>Field</code>, which <code>physical_field</code> returns.</p><pre><code class="language-julia hljs">N = model.action
+bins = NamedTuple(Symbol(:N, m) =&gt; physical_field(N, m, 1) for m in 1:Nκ)
+outputs = merge((; m₀ = m0(N), κ_rms = root_mean_square_wavenumber(N)), bins)
+
+simulation.output_writers[:waves] = JLD2Writer(model, outputs,
+                                               filename = &quot;wave_packet_dispersion.jld2&quot;,
+                                               schedule = TimeInterval(20minutes),
+                                               overwrite_files = true)
+
+run!(simulation)</code></pre><pre><code class="nohighlight hljs">[ Info: Initializing simulation...
+[ Info: Time: 0 seconds, max(N): 1.000
+[ Info:     ... simulation initialization complete (6.769 seconds)
+[ Info: Executing initial time step...
+[ Info:     ... initial time step complete (1.769 seconds).
+[ Info: Time: 6.667 hours, max(N): 1.000
+[ Info: Time: 13.333 hours, max(N): 1.000
+[ Info: Time: 20 hours, max(N): 1.005
+[ Info: Time: 1.111 days, max(N): 1.012
+[ Info: Time: 1.389 days, max(N): 1.018
+[ Info: Simulation is stopping after running for 10.179 seconds.
+[ Info: Simulation time 1.500 days equals or exceeds stop time 1.500 days.
+</code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><p>We load the output as <code>FieldTimeSeries</code>.</p><pre><code class="language-julia hljs">m₀ = FieldTimeSeries(&quot;wave_packet_dispersion.jld2&quot;, &quot;m₀&quot;)
+κ_rms = FieldTimeSeries(&quot;wave_packet_dispersion.jld2&quot;, &quot;κ_rms&quot;)
+action = [FieldTimeSeries(&quot;wave_packet_dispersion.jld2&quot;, &quot;N$m&quot;) for m in 1:Nκ]
+
+times = m₀.times
+x = xnodes(m₀) ./ 1kilometer
+elapsed_hours = times ./ 1hour</code></pre><p>A Hovmöller diagram of the wave action shows the packet fanning out between the rays of the slowest and fastest waves.</p><pre><code class="language-julia hljs">g = model.gravitational_acceleration
+group_speed(κ) = sqrt(g / κ) / 2
+
+fig = Figure(size=(800, 450))
+ax = Axis(fig[1, 1], xlabel=&quot;x (km)&quot;, ylabel=&quot;Time (hours)&quot;, title=&quot;Wave action per unit area, m₀(x, t)&quot;)
+hm = heatmap!(ax, x, elapsed_hours, interior(m₀, :, 1, 1, :), colormap=:dense)
+Colorbar(fig[1, 2], hm, label=&quot;m₀&quot;)
+
+for (speed, label) in ((group_speed(first(κ)), &quot;fastest waves&quot;), (group_speed(last(κ)), &quot;slowest waves&quot;))
+    lines!(ax, (x₀ .+ speed .* times) ./ 1kilometer, elapsed_hours; linestyle=:dash, linewidth=2, label)
+end
+
+xlims!(ax, 0, Lx / 1kilometer)
+axislegend(ax, position=:rb)
+save(&quot;wave_packet_hovmoller.png&quot;, fig)</code></pre><p><img src="../wave_packet_hovmoller.png" alt/></p><p>An observer at <span>$x = 600$</span> km sees wavenumbers that increase with time. Waves of wavenumber <span>$κ$</span> arrive from a distance <span>$D$</span> at the time <span>$t = D / c_g$</span>, so the observed wavenumber is <span>$κ = g t² / 4 D²$</span>.</p><pre><code class="language-julia hljs">x_observer = 600kilometers
+i = searchsortedfirst(xnodes(m₀), x_observer)
+D = xnodes(m₀)[i] - x₀
+
+observed = interior(κ_rms, i, 1, 1, :)
+present = interior(m₀, i, 1, 1, :) .&gt; 1e-3 * maximum(m₀)
+predicted = [clamp(g * t^2 / 4D^2, first(κ), last(κ)) for t in times]
+
+fig = Figure(size=(800, 350))
+ax = Axis(fig[1, 1], xlabel=&quot;Time (hours)&quot;, ylabel=&quot;Wavenumber (rad m⁻¹)&quot;, title=&quot;Waves observed at x = 600 km&quot;)
+lines!(ax, elapsed_hours[present], observed[present], linewidth=3, label=&quot;Root-mean-square wavenumber&quot;)
+lines!(ax, elapsed_hours, predicted, linestyle=:dash, color=:black, label=&quot;g t² / 4 D²&quot;)
+axislegend(ax, position=:rb)
+save(&quot;wave_packet_observer.png&quot;, fig)</code></pre><p><img src="../wave_packet_observer.png" alt/></p><p>Finally, we animate the wave action in <span>$(x, κ)$</span> space.</p><pre><code class="language-julia hljs">n = Observable(1)
+spectrum = @lift [action[m][i, 1, 1, $n] for i in 1:size(grid, 1), m in 1:Nκ]
+title = @lift &quot;Wave action after &quot; * prettytime(times[$n])
+
+fig = Figure(size=(800, 400))
+ax = Axis(fig[1, 1]; xlabel=&quot;x (km)&quot;, ylabel=&quot;Wavenumber (rad m⁻¹)&quot;, title)
+hm = heatmap!(ax, x, κ, spectrum, colormap=:dense, colorrange=(0, 1))
+Colorbar(fig[1, 2], hm, label=&quot;N&quot;)
+
+record(fig, &quot;wave_packet_dispersion.mp4&quot;, 1:length(times), framerate=16) do nn
+    n[] = nn
+end</code></pre><p><video src="../wave_packet_dispersion.mp4" controls="true" title><a href="../wave_packet_dispersion.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../../examples/">« Overview</a><a class="docs-footer-nextpage" href="../refraction_by_shear/">Refraction by a sheared current »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Thursday 3 December 2026 11:00">Thursday 3 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
