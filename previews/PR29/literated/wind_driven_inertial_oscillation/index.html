@@ -60,7 +60,7 @@ function couple!(sim)
     time_step!(ocean, sim.Δt)
     work = diagnostics.work[end] + sim.Δt * (work_before + work_density()) / 2
     update_coupling!(waves)
-    copyto!(N⁻.data, waves.action.data)
+    copyto!(N⁻, waves.action)
 
     push!(diagnostics.time, time(sim))
     push!(diagnostics.wave_energy, total_deep_water_energy(waves.action; gravitational_acceleration=g))
@@ -82,9 +82,9 @@ simulation.output_writers[:velocities] = JLD2Writer(waves, (; u, v),
 
 run!(simulation)</code></pre><pre><code class="nohighlight hljs">[ Info: Initializing simulation...
 [ Info: Time: 0 seconds, surface uᴸ: (0.000, 0.000) m s⁻¹
-[ Info:     ... simulation initialization complete (4.826 seconds)
+[ Info:     ... simulation initialization complete (5.211 seconds)
 [ Info: Executing initial time step...
-[ Info:     ... initial time step complete (6.954 seconds).
+[ Info:     ... initial time step complete (7.284 seconds).
 [ Info: Time: 12 hours, surface uᴸ: (-0.022, 0.009) m s⁻¹
 [ Info: Time: 1 day, surface uᴸ: (-0.000, -0.024) m s⁻¹
 [ Info: Time: 1.500 days, surface uᴸ: (0.022, 0.009) m s⁻¹
@@ -92,7 +92,7 @@ run!(simulation)</code></pre><pre><code class="nohighlight hljs">[ Info: Initial
 [ Info: Time: 2.500 days, surface uᴸ: (-0.009, -0.022) m s⁻¹
 [ Info: Time: 3 days, surface uᴸ: (0.024, -0.000) m s⁻¹
 [ Info: Time: 3.500 days, surface uᴸ: (-0.009, 0.022) m s⁻¹
-[ Info: Simulation is stopping after running for 18.369 seconds.
+[ Info: Simulation is stopping after running for 19.103 seconds.
 [ Info: Simulation time 4 days equals or exceeds stop time 4 days.
 [ Info: Time: 4 days, surface uᴸ: (-0.017, -0.017) m s⁻¹
 </code></pre><h2 id="Comparison-with-the-analytic-solution"><a class="docs-heading-anchor" href="#Comparison-with-the-analytic-solution">Comparison with the analytic solution</a><a id="Comparison-with-the-analytic-solution-1"></a><a class="docs-heading-anchor-permalink" href="#Comparison-with-the-analytic-solution" title="Permalink"></a></h2><p>The target pseudomomentum <span>$\boldsymbol{p}_⋆(z)$</span> is the pseudomomentum of the target spectrum, averaged over the cells of the ocean grid.</p><pre><code class="language-julia hljs">N★ = WaveActionField(wave_grid, spectral_grid)
@@ -159,4 +159,4 @@ axislegend(ax, position=:rb)
 
 record(fig, &quot;wind_driven_inertial_oscillation.mp4&quot;, eachindex(times), framerate=16) do nn
     n[] = nn
-end</code></pre><p><video src="../wind_driven_inertial_oscillation.mp4" controls="true" title><a href="../wind_driven_inertial_oscillation.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../translating_hurricane/">« Waves under a translating hurricane</a><a class="docs-footer-nextpage" href="../../library/grids_and_fields/">Grids and fields »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 4 December 2026 09:20">Friday 4 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+end</code></pre><p><video src="../wind_driven_inertial_oscillation.mp4" controls="true" title><a href="../wind_driven_inertial_oscillation.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../translating_hurricane/">« Waves under a translating hurricane</a><a class="docs-footer-nextpage" href="../../library/grids_and_fields/">Grids and fields »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 4 December 2026 11:07">Friday 4 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>

@@ -49,17 +49,17 @@ simulation.output_writers[:waves] = JLD2Writer(model, (; Hs, φ̄),
 
 run!(simulation)</code></pre><pre><code class="nohighlight hljs">[ Info: Initializing simulation...
 [ Info: Time: 0 seconds, max(Hs): 0.09 m
-[ Info:     ... simulation initialization complete (3.630 seconds)
+[ Info:     ... simulation initialization complete (3.433 seconds)
 [ Info: Executing initial time step...
-[ Info:     ... initial time step complete (5.778 seconds).
+[ Info:     ... initial time step complete (8.294 seconds).
 [ Info: Time: 12 hours, max(Hs): 11.74 m
-[ Info: Time: 1 day, max(Hs): 11.91 m
+[ Info: Time: 1 day, max(Hs): 11.90 m
 [ Info: Time: 1.500 days, max(Hs): 11.92 m
-[ Info: Time: 2 days, max(Hs): 11.74 m
-[ Info: Time: 2.500 days, max(Hs): 11.93 m
-[ Info: Time: 3 days, max(Hs): 11.77 m
-[ Info: Time: 3.500 days, max(Hs): 11.89 m
-[ Info: Simulation is stopping after running for 45.800 minutes.
+[ Info: Time: 2 days, max(Hs): 11.73 m
+[ Info: Time: 2.500 days, max(Hs): 11.91 m
+[ Info: Time: 3 days, max(Hs): 11.76 m
+[ Info: Time: 3.500 days, max(Hs): 11.90 m
+[ Info: Simulation is stopping after running for 47.164 minutes.
 [ Info: Simulation time 4 days equals or exceeds stop time 4 days.
 [ Info: Time: 4 days, max(Hs): 11.79 m
 </code></pre><h2 id="Results"><a class="docs-heading-anchor" href="#Results">Results</a><a id="Results-1"></a><a class="docs-heading-anchor-permalink" href="#Results" title="Permalink"></a></h2><pre><code class="language-julia hljs">Hs = FieldTimeSeries(&quot;translating_hurricane.jld2&quot;, &quot;Hs&quot;)
@@ -91,4 +91,4 @@ scatter!(ax, @lift(Point2f(track_x[$n], track_y[$n])), color=:black, marker=:sta
 
 save(&quot;translating_hurricane.png&quot;, fig)</code></pre><p><img src="../translating_hurricane.png" alt/></p><p>The highest waves, nearly 12 m, are found about 60 km to the right of the track. The parametric model of Young (1988) predicts a maximum significant wave height of about 12 m for a hurricane with 40 m s⁻¹ winds at a radius of 60 km that moves at 5 m s⁻¹.</p><p>The star marks the center of the hurricane, and the black line its track. The highest waves are to the right of the track.</p><pre><code class="language-julia hljs">record(fig, &quot;translating_hurricane.mp4&quot;, 1:length(times), framerate=12) do nn
     n[] = nn
-end</code></pre><p><video src="../translating_hurricane.mp4" controls="true" title><a href="../translating_hurricane.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../garden_sprinkler/">« The garden sprinkler effect</a><a class="docs-footer-nextpage" href="../wind_driven_inertial_oscillation/">Inertial oscillations driven by growing waves »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 4 December 2026 09:20">Friday 4 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+end</code></pre><p><video src="../translating_hurricane.mp4" controls="true" title><a href="../translating_hurricane.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../garden_sprinkler/">« The garden sprinkler effect</a><a class="docs-footer-nextpage" href="../wind_driven_inertial_oscillation/">Inertial oscillations driven by growing waves »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 4 December 2026 11:07">Friday 4 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
