@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Two-way coupling of waves and an eddy · Ripple.jl</title><meta name="title" content="Two-way coupling of waves and an eddy · Ripple.jl"/><meta property="og:title" content="Two-way coupling of waves and an eddy · Ripple.jl"/><meta property="twitter:title" content="Two-way coupling of waves and an eddy · Ripple.jl"/><meta name="description" content="Documentation for Ripple.jl."/><meta property="og:description" content="Documentation for Ripple.jl."/><meta property="twitter:description" content="Documentation for Ripple.jl."/><meta property="og:url" content="https://NumericalEarth.github.io/RippleDocumentation/dev/literated/eddy_wave_interaction/"/><meta property="twitter:url" content="https://NumericalEarth.github.io/RippleDocumentation/dev/literated/eddy_wave_interaction/"/><link rel="canonical" href="https://NumericalEarth.github.io/RippleDocumentation/dev/literated/eddy_wave_interaction/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/documentercitations/citations-hover.css" rel="stylesheet" type="text/css"/><link href="../../assets/documentercitations/citations.css" rel="stylesheet" type="text/css"/><link href="../../assets/citations.css" rel="stylesheet" type="text/css"/><script src="../../assets/documentercitations/citations-data.js"></script><script src="../../assets/documentercitations/citations-hover.js"></script><script src="../../assets/documentercitations/citations-backlinks.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">Ripple.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../notation/">Notation</a></li><li><a class="tocitem" href="../../theory/">Theory</a></li><li><a class="tocitem" href="../../model/">Building models</a></li><li><span class="tocitem">Examples</span><ul><li><a class="tocitem" href="../../examples/">Overview</a></li><li><a class="tocitem" href="../wave_packet_dispersion/">Dispersion of a wave packet</a></li><li><a class="tocitem" href="../refraction_by_shear/">Refraction by a sheared current</a></li><li><a class="tocitem" href="../vortex_refraction/">Swell crossing an ocean eddy</a></li><li><a class="tocitem" href="../shoal_refraction/">Swell refracting over a submerged shoal</a></li><li><a class="tocitem" href="../duration_limited_growth/">Growth of waves under a steady wind</a></li><li><a class="tocitem" href="../garden_sprinkler/">The garden sprinkler effect</a></li><li><a class="tocitem" href="../translating_hurricane/">Waves under a translating hurricane</a></li><li><a class="tocitem" href="../wind_driven_inertial_oscillation/">Inertial oscillations driven by growing waves</a></li><li class="is-active"><a class="tocitem" href>Two-way coupling of waves and an eddy</a><ul class="internal"><li><a class="tocitem" href="#Grids"><span>Grids</span></a></li><li><a class="tocitem" href="#The-Lagrangian-mean-flow"><span>The Lagrangian-mean flow</span></a></li><li><a class="tocitem" href="#The-waves"><span>The waves</span></a></li><li><a class="tocitem" href="#Coupling"><span>Coupling</span></a></li><li><a class="tocitem" href="#Diagnostics"><span>Diagnostics</span></a></li><li><a class="tocitem" href="#Energy"><span>Energy</span></a></li><li><a class="tocitem" href="#A-movie"><span>A movie</span></a></li></ul></li></ul></li><li><span class="tocitem">Library</span><ul><li><a class="tocitem" href="../../library/grids_and_fields/">Grids and fields</a></li><li><a class="tocitem" href="../../library/diagnostics/">Diagnostics</a></li><li><a class="tocitem" href="../../library/initial_conditions_and_winds/">Initial conditions and winds</a></li><li><a class="tocitem" href="../../library/coupling/">Wave-current coupling</a></li><li><a class="tocitem" href="../../library/sources/">Source terms</a></li><li><a class="tocitem" href="../../library/models/">Models</a></li></ul></li><li><a class="tocitem" href="../../references/">References</a></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Examples</a></li><li class="is-active"><a href>Two-way coupling of waves and an eddy</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Two-way coupling of waves and an eddy</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/NumericalEarth/Ripple.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/NumericalEarth/Ripple.jl/blob/main/examples/eddy_wave_interaction.jl" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Two-way-coupling-of-waves-and-an-eddy"><a class="docs-heading-anchor" href="#Two-way-coupling-of-waves-and-an-eddy">Two-way coupling of waves and an eddy</a><a id="Two-way-coupling-of-waves-and-an-eddy-1"></a><a class="docs-heading-anchor-permalink" href="#Two-way-coupling-of-waves-and-an-eddy" title="Permalink"></a></h1><p>In the example &quot;Swell crossing an ocean eddy&quot;, the eddy refracts the swell but the swell does not affect the eddy. Here we close the loop: the eddy is the Lagrangian-mean velocity <span>$\boldsymbol{u}^L$</span> of an Oceananigans <code>NonhydrostaticModel</code>, and it obeys the Craik-Leibovich equation of <a href="../../references/#VannesteYoung2026" id="VannesteYoung2026-cite-11">Vanneste and Young (2026)</a>,</p><p class="math-container">\[∂_t \boldsymbol{u}^L + (\boldsymbol{u}^L ⋅ ∇) \boldsymbol{u}^L + ∇ π
+= ∂_t \boldsymbol{p} + (∇ × \boldsymbol{p}) × \boldsymbol{u}^L ,
+\qquad ∇ ⋅ \boldsymbol{u}^L = 0 ,\]</p><p>where <span>$\boldsymbol{p} = ∬ Q \boldsymbol{k} N \, d^2\boldsymbol{k}$</span> is the pseudomomentum of the waves. The current refracts the waves, which changes their pseudomomentum, which forces the current. The coupled system conserves the energy</p><p class="math-container">\[E = ∫ \tfrac{1}{2} |\boldsymbol{u}^L|^2 \, dV + ∬∬ σ N \, d^2\boldsymbol{k} \, d^2\boldsymbol{x} .\]</p><pre><code class="language-julia hljs">using Oceananigans
+using Oceananigans.Units
+using Ripple
+using CairoMakie
+using Printf</code></pre><h2 id="Grids"><a class="docs-heading-anchor" href="#Grids">Grids</a><a id="Grids-1"></a><a class="docs-heading-anchor-permalink" href="#Grids" title="Permalink"></a></h2><p>The ocean is 20 km wide, periodic, and 50 m deep, with vertical cells that are finest near the surface, where the pseudomomentum is concentrated. The waves live on the same horizontal grid. The wavenumber grid must contain the whole spectrum and resolve its peak: the ends of the wavenumber grid carry no flux, so waves that are refracted through a truncated tail of the spectrum would change the wave energy without exchanging it with the current.</p><pre><code class="language-julia hljs">L = 20kilometers
+H = 50
+Nx, Nz = 64, 16
+z = [-H * (1 - k / Nz)^2 for k in 0:Nz]
+
+ocean_grid = RectilinearGrid(; size=(Nx, Nx, Nz), halo=(3, 3, 3), x=(0, L), y=(0, L), z,
+                             topology=(Periodic, Periodic, Bounded))
+
+wave_grid = RectilinearGrid(size=(Nx, Nx), halo=(3, 3), x=(0, L), y=(0, L),
+                            topology=(Periodic, Periodic, Flat))
+
+spectral_grid = PolarWaveVectorGrid(κ=range(0.02, 0.2, length=48),
+                                    φ=range(-π, π, length=37)[1:36])</code></pre><pre><code class="nohighlight hljs">48×36 PolarWaveVectorGrid{Float64, Bounded, Periodic} on CPU
+├── Bounded  κ ∈ [0.01809, 0.2019] regularly spaced with Δκ=0.00383
+└── Periodic φ ∈ [-3.229, 3.054) regularly spaced with Δφ=0.1745</code></pre><h2 id="The-Lagrangian-mean-flow"><a class="docs-heading-anchor" href="#The-Lagrangian-mean-flow">The Lagrangian-mean flow</a><a id="The-Lagrangian-mean-flow-1"></a><a class="docs-heading-anchor-permalink" href="#The-Lagrangian-mean-flow" title="Permalink"></a></h2><p><a href="../../library/coupling/#Ripple.CraikLeibovichForcing"><code>CraikLeibovichForcing</code></a> stores the pseudomomentum and its tendency on the ocean grid, and <a href="../../library/coupling/#Ripple.momentum_forcing-Tuple{CraikLeibovichForcing}"><code>momentum_forcing</code></a> turns it into forcing for the three velocity components. The advection scheme is centered, which conserves energy.</p><pre><code class="language-julia hljs">wave_forcing = CraikLeibovichForcing(ocean_grid)
+ocean = NonhydrostaticModel(ocean_grid; advection=Centered(), forcing=momentum_forcing(wave_forcing))</code></pre><pre><code class="nohighlight hljs">NonhydrostaticModel{CPU, RectilinearGrid}(time = 0 seconds, iteration = 0)
+├── grid: 64×64×16 RectilinearGrid{Float64, Periodic, Periodic, Bounded} on CPU with 3×3×3 halo
+├── timestepper: RungeKutta3TimeStepper
+├── advection scheme:
+│   └── momentum: Centered(order=2)
+├── tracers: ()
+├── closure: Nothing
+├── buoyancy: Nothing
+└── coriolis: Nothing</code></pre><p>The eddy is barotropic, with the Gaussian streamfunction <span>$ψ = ψ₀ \exp(-r² / 2R²)$</span> and a maximum speed of 1 m s⁻¹. Without waves, it is a steady solution of the Euler equations.</p><pre><code class="language-julia hljs">R = L / 8
+u₀ = 1
+ψ = Field{Face, Face, Center}(ocean_grid)
+set!(ψ, (x, y, z) -&gt; u₀ * R * exp(1/2) * exp(-((x - L/2)^2 + (y - L/2)^2) / 2R^2))
+set!(ocean, u=Field(-∂y(ψ)), v=Field(∂x(ψ)))</code></pre><h2 id="The-waves"><a class="docs-heading-anchor" href="#The-waves">The waves</a><a id="The-waves-1"></a><a class="docs-heading-anchor-permalink" href="#The-waves" title="Permalink"></a></h2><p>The waves are narrow-banded swell with a significant wave height of 3 m and a period of 8 s, traveling in the <span>$+x$</span> direction: their action is Gaussian in wavenumber, with a width of a fifth of the peak wavenumber, and has a directional spread of about 20 degrees. The ocean velocities are <code>PrescribedVelocities</code> for the waves, and the Q-transform uses the ocean grid. We use centered advection in physical space, which is consistent with the centered differences of the Doppler velocity that refract the waves.</p><pre><code class="language-julia hljs">u, v, w = ocean.velocities
+waves = SpectralWaveModel(wave_grid, spectral_grid; velocities=PrescribedVelocities(u, v),
+                          horizontal_advection=Centered(), timestepper=:RK3)
+
+κₚ = (2π / 8)^2 / waves.gravitational_acceleration
+swell(x, y, kx, ky) = exp(-(hypot(kx, ky) - κₚ)^2 / (2 * (κₚ / 5)^2) + 8 * (cos(atan(ky, kx)) - 1))
+set!(waves, N=swell)</code></pre><p>We scale the action so that <span>$H_s = 4 \sqrt{E / g} = 3$</span> m, where <span>$E$</span> is the energy per unit area.</p><pre><code class="language-julia hljs">Hs₀ = 3
+E = total_deep_water_energy(waves.action) / L^2
+set!(waves, N=interior(waves.action) .* (waves.gravitational_acceleration * Hs₀^2 / 16 / E))</code></pre><h2 id="Coupling"><a class="docs-heading-anchor" href="#Coupling">Coupling</a><a id="Coupling-1"></a><a class="docs-heading-anchor-permalink" href="#Coupling" title="Permalink"></a></h2><p>Each coupled step advances the waves from <span>$N⁻$</span> to <span>$N⁺$</span> with the current at the start of the step. Then <a href="../../library/coupling/#Ripple.compute_craik_leibovich_forcing!-Tuple{CraikLeibovichForcing, ProductField, ProductField, Any, WaveCurrentCoupling}"><code>compute_craik_leibovich_forcing!</code></a> evaluates <span>$∂_t \boldsymbol{p} = (\boldsymbol{p}⁺ - \boldsymbol{p}⁻) / Δt$</span> and the pseudomomentum <span>$(\boldsymbol{p}⁺ + \boldsymbol{p}⁻) / 2$</span> in the vortex force, the ocean takes a step over the same interval, and the Doppler velocity seen by the waves is updated.</p><pre><code class="language-julia hljs">Δt = 15
+N⁻ = deepcopy(waves.action)
+simulation = Simulation(waves; Δt, stop_time=90minutes)
+
+function couple!(sim)
+    iteration(sim) == 0 &amp;&amp; return nothing # callbacks are also called when the simulation is initialized
+    compute_craik_leibovich_forcing!(wave_forcing, waves.action, N⁻, sim.Δt, waves.coupling)
+    time_step!(ocean, sim.Δt)
+    update_coupling!(waves)
+    copyto!(parent(N⁻.data), parent(waves.action.data))
+    return nothing
+end
+
+add_callback!(simulation, couple!)</code></pre><h2 id="Diagnostics"><a class="docs-heading-anchor" href="#Diagnostics">Diagnostics</a><a id="Diagnostics-1"></a><a class="docs-heading-anchor-permalink" href="#Diagnostics" title="Permalink"></a></h2><p>We track the kinetic energy of the current and the energy of the waves,</p><pre><code class="language-julia hljs">g = waves.gravitational_acceleration
+kinetic_energy = Field(Integral((u^2 + v^2 + w^2) / 2))
+energies = (time=Float64[], kinetic=Float64[], waves=Float64[])
+
+function record_energies!(sim)
+    compute!(kinetic_energy)
+    push!(energies.time, time(sim))
+    push!(energies.kinetic, sum(interior(kinetic_energy)))
+    push!(energies.waves, total_deep_water_energy(waves.action; gravitational_acceleration=g))
+    return nothing
+end
+
+add_callback!(simulation, record_energies!)</code></pre><p>and save the significant wave height and the change in the surface velocity, which is caused by the waves.</p><pre><code class="language-julia hljs">Hs = significant_wave_height(waves.action)
+u_initial = deepcopy(u)
+v_initial = deepcopy(v)
+δu = Field(u - u_initial)
+δv = Field(v - v_initial)
+
+simulation.output_writers[:fields] = JLD2Writer(waves, (; Hs, δu, δv),
+                                                filename = &quot;eddy_wave_interaction.jld2&quot;,
+                                                schedule = TimeInterval(3minutes),
+                                                overwrite_files = true)
+
+progress(sim) = @info @sprintf(&quot;Time: %s, max|δu|: %.3f m s⁻¹&quot;, prettytime(sim), maximum(abs, interior(compute!(δu))))
+add_callback!(simulation, progress, TimeInterval(15minutes))
+
+run!(simulation)</code></pre><pre><code class="nohighlight hljs">[ Info: Initializing simulation...
+[ Info: Time: 0 seconds, max|δu|: 0.000 m s⁻¹
+[ Info:     ... simulation initialization complete (5.520 seconds)
+[ Info: Executing initial time step...
+[ Info:     ... initial time step complete (10.070 seconds).
+[ Info: Time: 15 minutes, max|δu|: 0.054 m s⁻¹
+[ Info: Time: 30 minutes, max|δu|: 0.106 m s⁻¹
+[ Info: Time: 45 minutes, max|δu|: 0.111 m s⁻¹
+[ Info: Time: 1 hour, max|δu|: 0.098 m s⁻¹
+[ Info: Time: 1.250 hours, max|δu|: 0.143 m s⁻¹
+[ Info: Simulation is stopping after running for 27.428 minutes.
+[ Info: Simulation time 1.500 hours equals or exceeds stop time 1.500 hours.
+[ Info: Time: 1.500 hours, max|δu|: 0.183 m s⁻¹
+</code></pre><h2 id="Energy"><a class="docs-heading-anchor" href="#Energy">Energy</a><a id="Energy-1"></a><a class="docs-heading-anchor-permalink" href="#Energy" title="Permalink"></a></h2><p>The waves lose energy as they cross the eddy and the eddy gains it, or vice versa. The sum is conserved up to the discretization error of the coupling, which shrinks as the resolution is refined.</p><pre><code class="language-julia hljs">t = energies.time ./ 60
+ΔEk = energies.kinetic .- energies.kinetic[1]
+ΔEw = energies.waves .- energies.waves[1]
+
+fig = Figure(size=(700, 400))
+ax = Axis(fig[1, 1], xlabel=&quot;Time (minutes)&quot;, ylabel=&quot;Energy change (m⁵ s⁻²)&quot;)
+lines!(ax, t, ΔEk, linewidth=3, label=&quot;Kinetic energy of the current&quot;)
+lines!(ax, t, ΔEw, linewidth=3, label=&quot;Energy of the waves&quot;)
+lines!(ax, t, ΔEk .+ ΔEw, linewidth=3, color=:black, label=&quot;Total&quot;)
+axislegend(ax, position=:rb)
+save(&quot;eddy_wave_interaction_energy.png&quot;, fig)
+
+@info @sprintf(&quot;Energy exchanged: %.3e, change in total energy: %.3e&quot;,
+               maximum(abs, ΔEw), maximum(abs, ΔEk .+ ΔEw))</code></pre><pre><code class="nohighlight hljs">[ Info: Energy exchanged: 7.205e+06, change in total energy: 2.059e+05
+</code></pre><p><img src="../eddy_wave_interaction_energy.png" alt/></p><h2 id="A-movie"><a class="docs-heading-anchor" href="#A-movie">A movie</a><a id="A-movie-1"></a><a class="docs-heading-anchor-permalink" href="#A-movie" title="Permalink"></a></h2><p>The eddy refracts the waves into a band of high waves on one side of the eddy. The waves in turn accelerate the current near the surface, where their pseudomomentum is concentrated.</p><pre><code class="language-julia hljs">Hst = FieldTimeSeries(&quot;eddy_wave_interaction.jld2&quot;, &quot;Hs&quot;)
+δut = FieldTimeSeries(&quot;eddy_wave_interaction.jld2&quot;, &quot;δu&quot;)
+δvt = FieldTimeSeries(&quot;eddy_wave_interaction.jld2&quot;, &quot;δv&quot;)
+times = Hst.times
+x = xnodes(wave_grid, Center()) ./ 1kilometer
+y = ynodes(wave_grid, Center()) ./ 1kilometer
+xu = xnodes(ocean_grid, Face()) ./ 1kilometer
+zc = znodes(ocean_grid, Center())
+
+n = Observable(length(times))
+Hsₙ = @lift interior(Hst[$n], :, :, 1)
+δu_surface = @lift interior(δut[$n], :, :, Nz)
+δu_section = @lift interior(δut[$n], :, Nx ÷ 2, :)
+δv_surface = @lift interior(δvt[$n], :, :, Nz)
+title = @lift @sprintf(&quot;t = %s&quot;, prettytime(times[$n]))
+
+δu_max = maximum(abs, interior(δut[end], :, :, Nz))
+Hs_limits = extrema(interior(Hst[end]))
+
+fig = Figure(size=(1200, 800))
+Label(fig[0, 1:3], title, fontsize=20)
+
+ax_H = Axis(fig[1, 1], xlabel=&quot;x (km)&quot;, ylabel=&quot;y (km)&quot;, aspect=DataAspect(), title=&quot;Significant wave height&quot;)
+hm = heatmap!(ax_H, x, y, Hsₙ, colormap=:viridis, colorrange=Hs_limits)
+Colorbar(fig[2, 1], hm, vertical=false, label=&quot;Hs (m)&quot;)
+
+ax_u = Axis(fig[1, 2], xlabel=&quot;x (km)&quot;, ylabel=&quot;y (km)&quot;, aspect=DataAspect(), title=&quot;Surface δu = uᴸ(t) - uᴸ(0)&quot;)
+hm = heatmap!(ax_u, xu, y, δu_surface, colormap=:balance, colorrange=(-δu_max, δu_max))
+Colorbar(fig[2, 2], hm, vertical=false, label=&quot;δu (m s⁻¹)&quot;)
+
+ax_v = Axis(fig[1, 3], xlabel=&quot;x (km)&quot;, ylabel=&quot;y (km)&quot;, aspect=DataAspect(), title=&quot;Surface δv = vᴸ(t) - vᴸ(0)&quot;)
+hm = heatmap!(ax_v, x, xu, δv_surface, colormap=:balance, colorrange=(-δu_max, δu_max))
+Colorbar(fig[2, 3], hm, vertical=false, label=&quot;δv (m s⁻¹)&quot;)
+
+ax_z = Axis(fig[3, 1:3], xlabel=&quot;x (km)&quot;, ylabel=&quot;z (m)&quot;, title=&quot;δu through the center of the eddy&quot;,
+            limits=(nothing, (-20, 0)))
+hm = heatmap!(ax_z, xu, zc, δu_section, colormap=:balance, colorrange=(-δu_max, δu_max))
+Colorbar(fig[3, 4], hm, label=&quot;δu (m s⁻¹)&quot;)
+
+save(&quot;eddy_wave_interaction.png&quot;, fig)</code></pre><p><img src="../eddy_wave_interaction.png" alt/></p><pre><code class="language-julia hljs">record(fig, &quot;eddy_wave_interaction.mp4&quot;, eachindex(times), framerate=8) do nn
+    n[] = nn
+end</code></pre><p><video src="../eddy_wave_interaction.mp4" controls="true" title><a href="../eddy_wave_interaction.mp4"></a></video></p><hr/><p><em>This page was generated using <a href="https://github.com/fredrikekre/Literate.jl">Literate.jl</a>.</em></p></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../wind_driven_inertial_oscillation/">« Inertial oscillations driven by growing waves</a><a class="docs-footer-nextpage" href="../../library/grids_and_fields/">Grids and fields »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Friday 4 December 2026 14:56">Friday 4 December 2026</span>. Using Julia version 1.12.7.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
